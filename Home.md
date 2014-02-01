@@ -18,12 +18,13 @@ application to handle every special case seperately.
 Or if an applicaion is not a special case, ws-session saves per default the cmd and cwd of all running applications. There is a blacklist to exclude some applications.
 
 
-Using ws-session
-----------------
+<h3>Using ws-session</h3>
+
 The ws-session executable is the entry point for all session management:
 
 * Bind a key to 'ws-session menu' to create new workspaces.
 * Bind a key to 'ws-session close' to close a workspace.
 * Run 'ws-session all' before you reboot/poweroff.
 * Only applications that are started through a wrapper in the bin folder can be saved.
-* With the 'ws-cmd' executable you can start ncurses applications.
+* With the 'ws-cmd' executable you can start ncurses applications and probably others.
+* Applications which are not on the blacklist just get restarted. No state is saved exept the cwd and cmdline.
