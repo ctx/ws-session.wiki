@@ -1,4 +1,3 @@
-
 You must not change the value of a global variable from the following section in any of the app, wm or bin files.
 There are a few exeptions in some files in the lib/ folder.
 You should access those from whithin all files/functions you want to write.
@@ -141,10 +140,3 @@ s_exampleapp_start() {
 ```
 
 Sometimes bin/exampleapp and s_exampleapp_start are not needed but exampleapp needs a setting in its config files, eg. urxvt.
-
-TODO
-====
-
-* improve (english of) this README
-* write a manual page
-* bash completion for ws-session/ws-cmd
