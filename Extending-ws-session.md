@@ -1,0 +1,150 @@
+
+You must not change the value of a global variable from the following section in any of the app, wm or bin files.
+There are a few exeptions in some files in the lib/ folder.
+You should access those from whithin all files/functions you want to write.
+If there exists a file in $S_CONFIG_FOLDER/{app,wm} it will be sourced instead of a file with the same name in $S_LIB_FOLDER/{app,wm}.
+
+Global variables
+----------------
+<dl>
+<dt>S_WM</dt>
+<dd>This is a list of your preferred window manager(s). Can be one or more and
+it get's truncated to the running wm.</dd>
+<dd>Can be set in the rc file. But it gets set automatically otherwise.</dd>
+<dt>S_APPLICATIONS</dt>
+<dd>Array with the applications you want open and close with this script.<dd>
+<dd>Must be set in the rc file.</dd>
+<dt>S_LIB_FOLDER</dt>
+<dd>Points to the folder with all the code in it. The executables in bin have
+set it to /usr/lib/ws-session.</dd>
+<dd>Set this like your other environement variables, if you dont want to use
+the code in /usr/lib/ws-session. You can just export it for testing purposes.</dd>
+<dt>S_CONFIG_FOLDER</dt>
+<dd>Defaults to $XDG_CONFIG_HOME/ws-session, but if you name your rc file
+$HOME/.ws-session.rc you can set this to wathever you like</dd>
+<dd>Can be set in the rc file.</dd>
+<dt>S_DATA_FOLDER</dt>
+<dd>Per default points to $XDG_DATA_HOME/ws-session. Here are all the sessions saved.</dd>
+<dd>Can be set in the rc file.</dd>
+<dt>S_TEMP_FOLDER</dt>
+<dd>Default: /tmp/ws-session.<dd> 
+<dd>Can be set in the rc file.</dd>
+<dt>S_NUMBER_OF_BACKUPS</dt>
+<dd>How many backups of a session should get stored in S_DATA_FOLDER. Default 5.</dd>
+<dd>Can be set in the rc file.</dd>
+<dt>S_DEFAULT_TAG</dt>
+<dd>If you close a session your window manager changes to this workspace.</dd>
+<dd>Name it 1 or arch or whatever. There is no default.</dd>
+<dt>S_SEL_TAG</dt>
+<dd>Contains the active workspace.</dd>
+<dd>Do not set this variable in the rc file, it gets set automatically.</dd>
+<dt>S_MENU</dt>
+<dd>Points to your favorite menu e.g. dmenu -nf #333 but can also be another
+menu application.</dd>
+<dd>Can be set in the rc file.</dd>
+<dt>S_SHELL_HISTORY/S_SHELL_DIRS</dt>
+<dd>The file name of your shell history/zdirs without the dot. To have a separate
+shell history on every workspace the command ws-session -p can be used.
+Those two variables are only used in the functions of app/urxvt.sh there might be a app/xterm.sh where those two variables could be used too.
+</dd>
+<dd>Can be set in the rc file.</dd>
+</dl>
+
+Window Manager
+--------------
+* To use the tests (make test) you have to set the variable S_DEFAULT_TAG in
+  the file test/test-lib-wm.sh to the tag you want to run the tests
+  from.
+
+* Copy wm/is-wm-running.sh to your lib/wm folder and add a test for your wm.
+  The function should echo something if it's running and nothing if not.
+
+* Create a new file wm/examplewm.sh with the functions:
+
+```bash
+# returns current tag
+s_seltag_examplewm() {
+}
+
+# create a new tag with name "$@" and switch to it
+# dont create the tag if there is already one with that name
+s_newtag_examplewm() {
+}
+
+# switch to $S_DEFAULT_TAG and remove $S_SEL_TAG
+s_closetag_examplewm() {
+}
+
+# list all open tags
+s_list_open_tags_examplewm() [
+}
+
+# list winid and class of all open windows on $S_SEL_TAG
+# in the form of:
+# 0x300000c3 urxvt
+# 0x20000005 luakit
+s_list_app_seltag_examplewm() {
+}
+
+# focus a window by its winid "$@"
+s_focus_window_examplewm() {
+}
+
+# if the following variable is set to 1 ws-session tries to save
+# and reload the layout.
+S_WM_SUPPORTS_LAYOUT_SAVING="0"
+
+# save the layout, the windowids will get replaced with the new
+# ones when you start the session.
+s_save_layout_examplewm() {
+}
+
+# reload the layout. The file in $1 contains the stored layout
+# with the new windowids.
+s_reload_layout_examplewm() {
+}
+
+```
+
+* Run make test until the wm related tests dont throw wrong output (and no tag
+  with name tagname exists afterwards).
+
+Application
+-----------
+* Searching for tests.
+* Create a new file bin/exampleapp to run the wrapper.
+* Create a new file app/exampleapp.sh with the functions:
+
+```bash
+# open exampleapp from data folder, lockfiles and state should 
+# be stored in the temporary folder.
+# arg1: Data folder: where the last session was stored.
+s_exampleapp_open_session() {
+  # you have to start the application.
+  command with -arguments & >/dev/null 2>&1
+  pid="$!"
+  # you want to save the old windowid and the pid to load the layout.
+  s_reg_winid "$pid" "$oldwinid"
+}
+
+# close exampleapp, save state to temporary folder
+# arg1: winids of all exampleapps on current tag.
+s_exampleapp_close_session() {
+  # you want to save the actual windowid(s) to reload the layout.
+  # This is just an example:
+  echo "$1" > "$S_TEMP_FOLDER/$S_SEL_TAG/exampleapp.winid"
+}
+
+# start exampleapp in a way that close_session can close/save it
+s_exampleapp_start() {
+}
+```
+
+Sometimes bin/exampleapp and s_exampleapp_start are not needed but exampleapp needs a setting in its config files, eg. urxvt.
+
+TODO
+====
+
+* improve (english of) this README
+* write a manual page
+* bash completion for ws-session/ws-cmd
