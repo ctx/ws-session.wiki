@@ -9,7 +9,7 @@ Window Manager, one of:
 Applications, some of:
   * luakit
   * dwb
-  * zathura
+  * zathura (zathurarc: set window-title-basename false)
   * (g)vim
   * urxvt
   * mupdf -- currently not working
