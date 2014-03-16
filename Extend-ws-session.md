@@ -117,7 +117,8 @@ Application
 ```bash
 # open exampleapp from data folder, lockfiles and state should 
 # be stored in the temporary folder.
-# arg1: Data folder: where the last session was stored.
+# $1:       Data folder: where the last session was stored.
+# $tmp_dir: Temp folder: where the new session is.
 s_exampleapp_open_session() {
   # you have to start the application.
   command with -arguments & >/dev/null 2>&1
@@ -127,14 +128,16 @@ s_exampleapp_open_session() {
 }
 
 # close exampleapp, save state to temporary folder
-# arg1: winids of all exampleapps on current tag.
+# $1:       winids of all exampleapps on current tag.
+# $tmp_dir: save things here 
 s_exampleapp_close_session() {
   # you want to save the actual windowid(s) to reload the layout.
   # This is just an example:
-  echo "$1" > "$S_TEMP_FOLDER/$S_SEL_TAG/exampleapp.winid"
+  echo "$1" > "$tmp_dir/exampleapp.winid"
 }
 
 # start exampleapp in a way that close_session can close/save it
+# use $S_TEMP_FOLDER/$S_SEL_TAG not $tmp_dir
 s_exampleapp_start() {
 }
 ```
