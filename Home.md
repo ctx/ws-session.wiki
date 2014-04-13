@@ -16,3 +16,9 @@ Why not use one of the existing session managers:
 ws-session is a small library of BASH functions and a wrapper around every used
 application to handle every special case seperately.
 Or if an applicaion is not a special case, ws-session saves per default the cmd and cwd of all running applications. There is a blacklist to exclude some applications.
+
+#### Installation Configuration
+https://github.com/ctx/ws-session/wiki/Installation-and-Configuration
+
+#### Add your own application or windowmanager
+https://github.com/ctx/ws-session/wiki/Extend-ws-session
