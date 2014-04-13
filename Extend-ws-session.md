@@ -110,7 +110,6 @@ s_reload_layout_examplewm() {
 
 Application
 -----------
-* Searching for tests.
 * Create a new file bin/exampleapp to run the wrapper.
 * Create a new file app/exampleapp.sh with the functions:
 
@@ -141,5 +140,6 @@ s_exampleapp_close_session() {
 s_exampleapp_start() {
 }
 ```
+* Run test/test-app.sh exampleapp. The application gets started and you can 'do' something e.g. open a website. Then you select the window with the mouse and the exampleapp will be stopped and started again. It works, when the things you 'did' will get reloaded. Kill the window with another mouse click.
 
 Sometimes bin/exampleapp and s_exampleapp_start are not needed but exampleapp needs a setting in its config files, eg. urxvt.
