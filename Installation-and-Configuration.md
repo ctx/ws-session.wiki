@@ -1,25 +1,8 @@
 <h3>Dependencies</h3>
-Window Manager, one of:
-  * herbstluftwm ++ supports saving and reloading the layout
-  * bspwm
-  * i3
-  * wmii
-  * or add support for your own: write wm/yourwm.sh
-
-Applications, some of:
-  * luakit
-  * dwb
-  * zathura (zathurarc: set window-title-basename false)
-  * (g)vim
-  * urxvt
-  * mupdf -- currently not working
-
-Helpers, probably most of
   * xprop
   * xdotool
   * bash
-  * ls
-  * ...
+  * some programs from https://github.com/ctx/ws-session/wiki/What-should-work
 
 <h3>Installation and Configuration</h3>
 
