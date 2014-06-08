@@ -6,26 +6,27 @@
 
 <h3>Installation and Configuration</h3>
 
-* Optain the source.
+1. Optain the source.
 
-* Export S_LIB_FOLDER="/path/to/source" if you dont install to /usr/lib/ws-session.
-  Replace the paths in this section with the /path/to/source if you didn't install.
+2. * Export S_LIB_FOLDER="/path/to/source", if you don't install to /usr/lib/ws-session.
+   * In this case you have to replace the paths in this section with the /path/to/source.
 
-* Copy the template /etc/xdb/ws-session/ws-session.rc to
-  $HOME/.ws-session.rc. If you have set XDG_CONFIG_HOME as environment
-  variable you can copy it to $XDG_CONFIG_HOME/ws-session.
-  Adjust your ws-session.rc to your liking.
+3. * Copy the template /etc/xdb/ws-session/ws-session.rc to $HOME/.ws-session.rc.
+   * If you have set XDG_CONFIG_HOME as environment variable you can copy it to $XDG_CONFIG_HOME/ws-session.
+   * Adjust your ws-session.rc to your liking.
 
-* Copy or link the executables you like from /etc/xdg/ws-session/bin/* to a folder in your $PATH.
+4. Copy or link the executables you like from /etc/xdg/ws-session/bin/* to a folder in your $PATH.
 
-* Configure your applications e.g. in your shellrc:
+5. Put your own versions of $S_LIB_FOLDER/{app,wm}/* to $S_CONFI_FOLDER/{app,wm}/* if you have new ones or if you want to change the default behaviour of an app or a wm.
+
+6. Configure your applications e.g. in your shellrc:
 ```bash
 sessionpath="$(ws-session -p)"
-[[ ! -d $sessionpath ]] && sessionpath="$HOME/."
-export HISTFILE="${sessionpath}zsh_history"
-export DIRSTACKFILE="${sessionpath}zdirs"
-unset sessionpath
+[[ -d $sessionpath ]] || sessionpath="$HOME/."
+histfile="$(ws-session print S_SHELL_HISTORY | sed 's/^.*=//;s/^ //')"
+[[ -n $histfile ]] && export HISTFILE="${sessionpath}/$histfile"
+dirfile="$(ws-session print S_SELL_DIRS | sed 's/^.*=//;s/^ //')"
+[[ -n $dirfile ]] && export DIRSTACKFILE="${sessionpath}/$dirfile"
+unset sessionpath histfile dirfile
 alias mutt='/etc/xdg/ws-session/bin/ws-cmd mutt'
 ```
-
-* Put your own versions of $S_LIB_FOLDER/{app,wm}/* to $S_CONFI_FOLDER/{app,wm}/* if you have new ones or if you want to change the default behaviour of an app or a wm.
