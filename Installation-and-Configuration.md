@@ -21,12 +21,12 @@
 
 6. Configure your applications e.g. in your shellrc:
 ```bash
-sessionpath="$(ws-session -p)"
+sessionpath="$(ws-session -p)/"
 [[ -d $sessionpath ]] || sessionpath="$HOME/."
 histfile="$(ws-session print S_SHELL_HISTORY | sed 's/^.*=//;s/^ //')"
-[[ -n $histfile ]] && export HISTFILE="${sessionpath}/$histfile"
+[[ -n $histfile ]] && export HISTFILE="${sessionpath}$histfile"
 dirfile="$(ws-session print S_SELL_DIRS | sed 's/^.*=//;s/^ //')"
-[[ -n $dirfile ]] && export DIRSTACKFILE="${sessionpath}/$dirfile"
+[[ -n $dirfile ]] && export DIRSTACKFILE="${sessionpath}$dirfile"
 unset sessionpath histfile dirfile
 alias mutt='/etc/xdg/ws-session/bin/ws-cmd mutt'
 ```
