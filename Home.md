@@ -1,7 +1,3 @@
-ws-session
-==========
-A session manager for virtual desktops.
-
 #### About
 
 ws-session creates for every 'virtual desktop', 'workspace' or 'tag' one session.
