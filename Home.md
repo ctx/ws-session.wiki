@@ -1,24 +1,49 @@
-ws-session adds session management to window managers with support for adding and removing 'virtual desktops' aka 'workspaces'. This is nothing for people who use the functionality of tags like dwm propagates, because moving one application from one tag to another or having one application on more than one tag results in undefined/untested behaviour. But if you are a  traditional 'virtual desktop' or 'workspace' user ws-session makes it possible to do this two things:
-* Save the state of all windows of one workspace and close them.
-* Open a saved session on a new workspace.
+ws-session
+==========
+A session manager for virtual desktops.
 
+#### About
 
-Why not use one of the existing session managers:
+ws-session creates for every 'virtual desktop', 'workspace' or 'tag' one session.
 
-* xsm and all other *-session programs eg xfce-session can only stop _all_ open
-  windows at one time.
-* KDE has activites. They are working for KDE applications.
-* dmtcp cannot save the state of X11 applications.
-* Files can change during the 'sleep' of an application. If there is no builtin
-  session support this may has to be addressed by the session manager.
-* For many applications there is no point in saving the state but it differs from user to user.
+You can start and stop sessions independent of each other.
 
-ws-session is a small library of BASH functions and a wrapper around every used
-application to handle every special case seperately.
-Or if an applicaion is not a special case, ws-session saves per default the cmd and cwd of all running applications. There is a blacklist to exclude some applications.
+You can configure what should be part of your sessions: browser history/tabs,
+bash history, terminals with cwd, editors and open files, open pdfs, ncurses
+applications like mutt, htop, ssh (tmux attach) and everything else you can
+think of and write a wrapper.
 
-#### Installation Configuration
+With herbstluftwm you can save and restore the layout of the workspace.
+
+The applications do not support this out of the box:
+* The wrappers in the bin folder make it possible to save and restore the state
+  of the applications.
+* With the 'ws-cmd' wrapper you can start ncurses and other cli applications
+  which should get restarted. No state is saved exept the cwd and cmdline.
+* Applications which are not on the blacklist just get restarted. No state is
+  saved exept the cwd and cmdline.
+
+https://github.com/ctx/ws-session/wiki/What-should-work
+
+#### Installation
+
+* Get the code, export S_LIB_FOLDER=/path/to/code.
+* Read, install and adjust ws-session.rc.
+* For seamless integration in to your windowmanager, you can:
+  * Bind a key to 'ws-session menu' to create new workspaces.
+  * Bind a key to 'ws-session close' to close a workspace.
+  * Configure reboot, poweroff, quit or other actions which you want to run 
+    after closing all sessions (eg. ws-session all poweroff).
+
 https://github.com/ctx/ws-session/wiki/Installation-and-Configuration
 
-#### Add your own application or windowmanager
+#### Add a new application/window manager
+* Create new files in app/ or wm/
+* test/debug them with the tests in test/
+
 https://github.com/ctx/ws-session/wiki/Extend-ws-session
+
+#### Copying
+License GPLv3:<br />
+http://gnu.org/licenses/gpl.html<br />
+2013-2014 Ciril Troxler
