@@ -1,10 +1,14 @@
-You must not change the value of a global variable from the following section in any of the app, wm or bin files.
+
+
+Global variables
+----------------
+You must not change the value of a global variable in any of the app, wm or bin files.
 There are a few exeptions in some files in the lib/ folder.
 You should access those from whithin all files/functions you want to write.
 If there exists a file in $S_CONFIG_FOLDER/{app,wm} it will be sourced instead of a file with the same name in $S_LIB_FOLDER/{app,wm}.
 
-Global variables
-----------------
+You can print the value of a variable with ```ws-session print S_VARIABLE_NAME```
+
 <dl>
 <dt>S_WM</dt>
 <dd>This is a list of your preferred window manager(s). Can be one or more and
@@ -107,6 +111,7 @@ s_reload_layout_examplewm() {
 
 * Run make test until the wm related tests dont throw wrong output (and no tag
   with name tagname exists afterwards).
+* You can run one function with ```ws-session debug s_function_name argument```
 
 Application
 -----------
