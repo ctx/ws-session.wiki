@@ -3,6 +3,7 @@
 * bspwm
 * i3
 * wmii
+* Wingo
 
 ### Applications:
 * dwb
