@@ -17,9 +17,9 @@
 
 4. Copy or link the executables you like from /etc/xdg/ws-session/bin/* to a folder in your $PATH.
 
-5. Put your own versions of $S_LIB_FOLDER/{app,wm}/* to $S_CONFI_FOLDER/{app,wm}/* if you have new ones or if you want to change the default behaviour of an app or a wm.
+5. Put your own versions of $S_LIB_FOLDER/{app,wm}/* to $S_CONFIG_FOLDER/{app,wm}/* if you have new ones or if you want to change the default behaviour of an app or a wm.
 
-6. Configure your applications e.g. in your shellrc:
+6. Configure your applications. In this example there is a dedicated shell history and dirstack for every session and mutt will be restored:
 ```bash
 sessionpath="$(ws-session -p)/"
 [[ -d $sessionpath ]] || sessionpath="$HOME/."
