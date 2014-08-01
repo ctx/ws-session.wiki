@@ -1,5 +1,4 @@
 
-
 Global variables
 ----------------
 You must not change the value of a global variable in any of the app, wm or bin files.
@@ -83,10 +82,11 @@ s_list_open_tags_examplewm() [
 }
 
 # list winid and class of all open windows on $S_SEL_TAG
-# in the form of:
-# 0x300000c3 urxvt
-# 0x20000005 luakit
 s_list_app_seltag_examplewm() {
+  for client in $(get a list of all winids on $S_SEL_TAG) ; do
+    s_print_id_class $client
+  done
+  unset client
 }
 
 # focus a window by its winid "$@"
