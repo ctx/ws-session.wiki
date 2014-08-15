@@ -1,4 +1,3 @@
-
 Global variables
 ----------------
 You must not change the value of a global variable in any of the app, wm or bin files.
@@ -128,7 +127,7 @@ s_exampleapp_open_session() {
   command with -arguments & >/dev/null 2>&1
   pid="$!"
   # you want to save the old windowid and the pid to load the layout.
-  s_reg_winid "$pid" "$oldwinid"
+  s_reg_winid "$pid" "$(< $tmp_dir/exampleapp.winid)"
 }
 
 # close exampleapp, save state to temporary folder
