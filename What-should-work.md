@@ -20,3 +20,8 @@
 
 ### Autostart
 * Most GUIs will restart, but no files are reopened.
+
+### Menus
+* dmenu
+* zenity
+* ...?
