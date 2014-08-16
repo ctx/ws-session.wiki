@@ -9,7 +9,7 @@
 * dwb
 * luakit
 * zathura (zathurarc: set window-title-basename false)
-* vim (on archlinux you need the gvim paket) 
+* vim (on archlinux you need the gvim package) 
 * urxvt
 * mupdf -- currently not working
 
