@@ -1,7 +1,7 @@
 Global variables
 ----------------
 You must not change the value of a global variable in any of the app, wm or bin files.
-There are a few exeptions in some files in the lib/ folder.
+There are a few exeptions in some files in the core/ folder.
 You should access those from whithin all files/functions you want to write.
 If there exists a file in $S_CONFIG_FOLDER/{app,wm} it will be sourced instead of a file with the same name in $S_LIB_FOLDER/{app,wm}.
 
@@ -54,10 +54,10 @@ Those two variables are only used in the functions of app/urxvt.sh there might b
 Window Manager
 --------------
 * To use the tests (make test) you have to set the variable S_DEFAULT_TAG in
-  the file test/test-lib-wm.sh to the tag you want to run the tests
+  the file test/test-core-wm.sh to the tag you want to run the tests
   from.
 
-* Copy wm/is-wm-running.sh to your lib/wm folder and add a test for your wm.
+* Copy wm/is-wm-running.sh to your $S_CONFIG_FOLDER/wm folder and add a test for your wm.
   The function should echo something if it's running and nothing if not.
 
 * Create a new file wm/examplewm.sh with the functions:
