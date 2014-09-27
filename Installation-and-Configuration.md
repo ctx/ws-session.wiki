@@ -1,7 +1,8 @@
 <h3>Dependencies</h3>
   * xprop
-  * xdotool
-  * bash
+  * xdotool (for many apps)
+  * wmctrl (for most wms)
+  * bash (and coreutils, awk, sed, ps, find, etc.)
   * some programs from https://github.com/ctx/ws-session/wiki/What-should-work
 
 <h3>Installation and Configuration</h3>
