@@ -9,10 +9,11 @@
 
 1. Optain the source.
 
-2. * Export S_LIB_FOLDER="/path/to/source", if you don't install to /usr/lib/ws-session.
-   * In this case you have to replace the paths in this section with the /path/to/source.
+2. 
+   * Use make install to install the core files to /usr/lib/ws-session and config files to /etc/xdg/ws-session/.
+   * Export S_LIB_FOLDER="/path/to/source", if you don't install to /usr/lib/ws-session.
 
-3. * Copy the template /etc/xdb/ws-session/ws-session.rc to $HOME/.ws-session.rc.
+3. * Copy the template /etc/xdg/ws-session/ws-session.rc (or /path/to/source/ws-session.rc) to $HOME/.ws-session.rc.
    * If you have set XDG_CONFIG_HOME as environment variable you can copy it to $XDG_CONFIG_HOME/ws-session.
    * Adjust your ws-session.rc to your liking.
 
@@ -20,7 +21,7 @@
 
 5. Put your own versions of $S_LIB_FOLDER/{app,wm}/* to $S_CONFIG_FOLDER/{app,wm}/* if you have new ones or if you want to change the default behaviour of an app or a wm.
 
-6. Configure your applications. In this example for zsh, there is a dedicated shell history and dirstack for every session and man, htop, mutt and tig will be restored:
+6. Configure your applications. In this example (zsh) there is a dedicated shell history and dirstack for every session and man, htop, mutt and tig will be restored:
 ```bash
 sessionpath="$(ws-session -p 2>/dev/null)/"
 if [[ $sessionpath == "/" ]];then
