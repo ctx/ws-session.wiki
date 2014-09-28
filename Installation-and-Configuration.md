@@ -20,12 +20,13 @@
 
 5. Put your own versions of $S_LIB_FOLDER/{app,wm}/* to $S_CONFIG_FOLDER/{app,wm}/* if you have new ones or if you want to change the default behaviour of an app or a wm.
 
-6. Configure your applications. In this example there is a dedicated shell history and dirstack for every session and man, htop, mutt and tig will be restored:
+6. Configure your applications. In this example for zsh, there is a dedicated shell history and dirstack for every session and man, htop, mutt and tig will be restored:
 ```bash
 sessionpath="$(ws-session -p 2>/dev/null)/"
 if [[ $sessionpath == "/" ]];then
         sessionpath="$HOME/."
 else
+        setopt complete_aliases
         alias man='ws-cmd man'
         alias htop='ws-cmd htop'
         alias mutt='ws-cmd mutt'
@@ -35,4 +36,3 @@ export HISTFILE="${p}zsh_history"
 export DIRSTACKFILE="${p}zdirs"
 unset sessionpath
 ```
-Currently you will lose the completion for the aliased commands.
