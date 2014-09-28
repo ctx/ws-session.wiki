@@ -25,7 +25,7 @@ the code in /usr/lib/ws-session. You can just export it for testing purposes.</d
 $HOME/.ws-session.rc you can set this to wathever you like</dd>
 <dd>Can be set in the rc file.</dd>
 <dt>S_DATA_FOLDER</dt>
-<dd>Per default points to $XDG_DATA_HOME/ws-session. Here are all the sessions saved.</dd>
+<dd>Per default points to $XDG_DATA_HOME/ws-session. Here is all the data from saved sessions.</dd>
 <dd>Can be set in the rc file.</dd>
 <dt>S_TEMP_FOLDER</dt>
 <dd>Default: /tmp/ws-session.<dd> 
@@ -53,9 +53,8 @@ Those two variables are only used in the functions of app/urxvt.sh there might b
 
 Window Manager
 --------------
-* To use the tests (make test) you have to set the variable S_DEFAULT_TAG in
-  the file test/test-core-wm.sh to the tag you want to run the tests
-  from.
+* To use the wm tests: You can use the command ```TEST_TAG=session test/test-core-wm.sh```
+  if you are developping on a tag named session. It defaults to a tag named 1.
 
 * Copy wm/is-wm-running.sh to your $S_CONFIG_FOLDER/wm folder and add a test for your wm.
   The function should echo something if it's running and nothing if not.
@@ -108,8 +107,8 @@ s_reload_layout_examplewm() {
 
 ```
 
-* Run make test until the wm related tests dont throw wrong output (and no tag
-  with name tagname exists afterwards).
+* Run the wm tests until they dont throw wrong output and no tag
+  with name tagname exists afterwards.
 * You can run one function with ```ws-session debug s_function_name argument```
 
 Application
