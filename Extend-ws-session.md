@@ -1,9 +1,11 @@
+The whole idea is that you should be able to write your own wrappers for your favourite applications or the wm you use. If there exists a file in $S_CONFIG_FOLDER/{app,wm} it will be sourced instead of a file with the same name in $S_LIB_FOLDER/{app,wm}.
+
 Global variables
 ----------------
 You must not change the value of a global variable in any of the app, wm or bin files.
-There are a few exeptions in some files in the core/ folder.
+There are a few exeptions in some files in the core/ and the wm/ folder.
 You should access those from whithin all files/functions you want to write.
-If there exists a file in $S_CONFIG_FOLDER/{app,wm} it will be sourced instead of a file with the same name in $S_LIB_FOLDER/{app,wm}.
+
 
 You can print the value of a variable with ```ws-session print S_VARIABLE_NAME```
 
@@ -16,10 +18,8 @@ it get's truncated to the running wm.</dd>
 <dd>Array with the applications you want open and close with this script.<dd>
 <dd>Must be set in the rc file.</dd>
 <dt>S_LIB_FOLDER</dt>
-<dd>Points to the folder with all the code in it. The executables in bin have
-set it to /usr/lib/ws-session.</dd>
-<dd>Set this like your other environement variables, if you dont want to use
-the code in /usr/lib/ws-session. You can just export it for testing purposes.</dd>
+<dd>Points to the folder with all the code in it. Defaults to but /usr/lib/ws-session. You can export this variable to your env to use a different install directiory.</dd>
+<dd>Leave it out or set this like your other environement variables. You can just export it for testing purposes.</dd>
 <dt>S_CONFIG_FOLDER</dt>
 <dd>Defaults to $XDG_CONFIG_HOME/ws-session, but if you name your rc file
 $HOME/.ws-session.rc you can set this to wathever you like</dd>
@@ -28,7 +28,7 @@ $HOME/.ws-session.rc you can set this to wathever you like</dd>
 <dd>Per default points to $XDG_DATA_HOME/ws-session. Here is all the data from saved sessions.</dd>
 <dd>Can be set in the rc file.</dd>
 <dt>S_TEMP_FOLDER</dt>
-<dd>Default: /tmp/ws-session.<dd> 
+<dd>In this directory all the runtime data is stored. When you load a session the data gets copied from S_DATA_FOLDER/sessionname-1 to S_TEMP_FOLDER/sessionname and vice versa Default: /tmp/ws-session-$(whoami).<dd> 
 <dd>Can be set in the rc file.</dd>
 <dt>S_NUMBER_OF_BACKUPS</dt>
 <dd>How many backups of a session should get stored in S_DATA_FOLDER. Default 5.</dd>
@@ -43,6 +43,15 @@ $HOME/.ws-session.rc you can set this to wathever you like</dd>
 <dd>Points to your favorite menu e.g. dmenu -nf #333 but can also be another
 menu application.</dd>
 <dd>Can be set in the rc file.</dd>
+<dt>S_WM_SUPPORTS_LAYOUT_SAVING</dt>
+<dd>1 if the wm is able to save and load a layout and 0 otherwise.</dd>
+<dd>Do not set this variable in the rc file, it gets set it in the wm/* files.</dd>
+<dt>S_LOAD_LAYOUT_SLEEP</dt>
+<dd>After running all applications one has to wait until all the windows are created before the layout can get reloaded.</dd>
+<dd>It depends on your hardware. Can be set in the rc file.</dd>
+<dt>S_LOAD_ACTION_SLEEP</dt>
+<dd>After closing all applications one has to wait until all the data is stored before the system action (eg. reboot) can take place.</dd>
+<dd>It depends on your hardware. Can be set in the rc file.</dd>
 <dt>S_SHELL_HISTORY/S_SHELL_DIRS</dt>
 <dd>The file name of your shell history/zdirs without the dot. To have a separate
 shell history on every workspace the command ws-session -p can be used.
