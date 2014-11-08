@@ -3,7 +3,7 @@ The whole idea is that you should be able to write your own wrappers for your fa
 Global variables
 ----------------
 You must not change the value of a global variable in any of the app, wm or bin files.
-There are a few exeptions in some files in the core/ and the wm/ folder.
+There are getting set in the core/ and the test/ files or they are user settings which are loaded from the rc file.
 You should access those from whithin all files/functions you want to write.
 
 
@@ -68,7 +68,7 @@ Window Manager
 * Copy wm/is-wm-running.sh to your $S_CONFIG_FOLDER/wm folder and add a test for your wm.
   The function should echo something if it's running and nothing if not.
 
-* Create a new file wm/examplewm.sh with the functions:
+* Create a new file $S_CONFIG_FOLDER/wm/examplewm.sh with the functions:
 
 ```bash
 # returns current tag
