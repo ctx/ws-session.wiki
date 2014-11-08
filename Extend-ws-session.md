@@ -4,7 +4,7 @@ Global variables
 ----------------
 You must not change the value of a global variable in any of the app, wm or bin files.
 There are getting set in the core/ and the test/ files or they are user settings which are loaded from the rc file.
-You should access those from whithin all files/functions you want to write.
+You can use/access those from whithin all files/functions you want to write.
 
 
 You can print the value of a variable with ```ws-session print S_VARIABLE_NAME```
@@ -52,10 +52,9 @@ menu application.</dd>
 <dt>S_LOAD_ACTION_SLEEP</dt>
 <dd>After closing all applications one has to wait until all the data is stored before the system action (eg. reboot) can take place.</dd>
 <dd>It depends on your hardware. Can be set in the rc file.</dd>
-<dt>S_SHELL_HISTORY/S_SHELL_DIRS</dt>
-<dd>The file name of your shell history/zdirs without the dot. To have a separate
-shell history on every workspace the command ws-session -p can be used.
-Those two variables are only used in the functions of app/urxvt.sh there might be a app/xterm.sh where those two variables could be used too.
+<dt>S_SHELL_FILES</dt>
+<dd>An array of file names for your shell. It could be the history and other shell files (eg dirstack) without the dot.
+This array is used in the functions of app/urxvt.sh there might be a app/xterm.sh where this array could be used too.
 </dd>
 <dd>Can be set in the rc file.</dd>
 </dl>
