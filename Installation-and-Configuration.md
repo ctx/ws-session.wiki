@@ -33,7 +33,7 @@ else
         alias mutt='ws-cmd mutt'
         alias tig='ws-cmd tig'
 fi
-export HISTFILE="${p}zsh_history"
-export DIRSTACKFILE="${p}zdirs"
+export HISTFILE="${sessionpath}zsh_history"
+export DIRSTACKFILE="${sessionpath}zdirs"
 unset sessionpath
 ```
