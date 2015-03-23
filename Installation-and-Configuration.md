@@ -7,17 +7,18 @@
 
 <h3>Installation and Configuration</h3>
 
-1. Optain the source.
+1. Optain the source. On archlinux you can use the aur.
 
-2. 
-   * Use make install to install the core files to /usr/lib/ws-session and config files to /etc/xdg/ws-session/.
+2. Choose S_LIB_FOLDER:
+   * Use make install to install the core files to /usr/lib/ws-session, config files to /etc/xdg/ws-session/ and the default wrappers to /etc/xdg/ws-session/bin.
    * Export S_LIB_FOLDER="/path/to/source", if you don't install to /usr/lib/ws-session.
 
-3. * Copy the template /etc/xdg/ws-session/ws-session.rc (or /path/to/source/ws-session.rc) to $HOME/.ws-session.rc.
-   * If you have set XDG_CONFIG_HOME as environment variable you can copy it to $XDG_CONFIG_HOME/ws-session.
+3. Choose S_CONFIG_FOLDER
+   * Copy the template ws-session.rc to $HOME/.ws-session.rc.
+   * If you have set XDG_CONFIG_HOME as environment variable you can copy it to $XDG_CONFIG_HOME/ws-session/ws-session.rc.
    * Adjust your ws-session.rc to your liking.
 
-4. Copy or link the executables you like from /etc/xdg/ws-session/bin/* to a folder in your $PATH.
+4. Copy or link the wrappers you like (bin/*) to a folder in your $PATH.
 
 5. Put your own versions of $S_LIB_FOLDER/{app,wm}/* to $S_CONFIG_FOLDER/{app,wm}/* if you have new ones or if you want to change the default behaviour of an app or a wm.
 
