@@ -130,10 +130,12 @@ Application
 # $1:       Data folder: where the last session was stored.
 # $tmp_dir: Temp folder: where the new session is.
 s_exampleapp_open_session() {
+  # restore some files (this is just an example).
+  cp "$1/exampleapp.winid" "$tmp_dir"
   # you have to start the application.
   command with -arguments & >/dev/null 2>&1
   pid="$!"
-  # you want to save the old windowid and the pid to load the layout.
+  # you want to save the old windowid and the pid to be able to restore the layout.
   s_reg_winid "$pid" "$(< $tmp_dir/exampleapp.winid)"
 }
 
