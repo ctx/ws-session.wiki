@@ -18,6 +18,10 @@
    * If you have set XDG_CONFIG_HOME as environment variable you can copy it to $XDG_CONFIG_HOME/ws-session/ws-session.rc.
    * Adjust your ws-session.rc to your liking.
 
+4. Choose S_DATA_FOLDER
+   * If your env contains XDG_DATA_HOME you could use $XDG_DATA_HOME/ws-session
+   * Any folder could be used e.g. $HOME/.ws-session/sessions
+
 4. Copy or link the wrappers you like (bin/*) to a folder in your $PATH.
 
 5. Put your own versions of $S_LIB_FOLDER/{app,wm}/* to $S_CONFIG_FOLDER/{app,wm}/* if you have new ones or if you want to change the default behaviour of an app or a wm.
