@@ -22,7 +22,7 @@
    * If your env contains XDG_DATA_HOME you could use $XDG_DATA_HOME/ws-session
    * Any folder could be used e.g. $HOME/.ws-session/sessions
 
-4. Copy or link the wrappers you like (bin/*) to a folder in your $PATH.
+4. ws-app is a wrapper to start all programs in app/. You have to link it to your $PATH for all the apps you want to use e.g: ln -s /usr/bin/ws-app $HOME/bin/vim;ln -s /usr/bin/ws-app $HOME/bin/zathura;...
 
 5. Put your own versions of $S_LIB_FOLDER/{app,wm}/* to $S_CONFIG_FOLDER/{app,wm}/* if you have new ones or if you want to change the default behaviour of an app or a wm.
 
@@ -32,7 +32,7 @@ sessionpath="$(ws-session -p 2>/dev/null)"
 sessionpath=${sessionpath-$HOME/.}
 if ! [[ $sessionpath == "$HOME/." ]];then
   setopt complete_aliases
-  #alias man='ws-cmd man'
+  alias man='ws-cmd man'
   alias htop='ws-cmd htop'
   alias mutt='ws-cmd mutt'
   alias ncmpcpp='ws-cmd ncmpcpp'
