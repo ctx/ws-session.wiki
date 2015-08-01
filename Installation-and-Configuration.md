@@ -29,7 +29,7 @@
 6. Configure your applications. In this example (zsh) there is a dedicated shell history and dirstack for every session and man, htop, mutt and tig will be restored:
 ```bash
 sessionpath="$(ws-session -p 2>/dev/null)"
-sessionpath=${sessionpath-$HOME/.}
+sessionpath=${sessionpath:-$HOME/.}
 if ! [[ $sessionpath == "$HOME/." ]];then
   setopt complete_aliases
   alias man='ws-cmd man'
