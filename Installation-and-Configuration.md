@@ -1,4 +1,5 @@
 <h3>Dependencies</h3>
+
   * xprop
   * xdotool (for many apps)
   * wmctrl (for most wms)
